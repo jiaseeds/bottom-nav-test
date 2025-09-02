@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3DVista Horizontal Navbar</title>
+    <!-- Use Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: transparent;
+        }
+
+        /* Custom colors and gradient */
+        .bg-gradient-custom {
+            background-image: linear-gradient(to right, #5D1F1F 0%, #E3D8C9 50%, #5D1F1F 100%);
+        }
+        
+        .bg-maroon-light {
+            background-color: #E3D8C9;
+        }
+        .text-maroon-dark {
+            color: #5D1F1F;
+        }
+        
+        .navbar-item {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            transform-origin: bottom;
+            position: relative;
+        }
+        
+        .navbar-item:hover, .navbar-item.active {
+            transform: translateY(-4px);
+            box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1), 0 -2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dropdown-menu {
+            transition: all 0.3s ease-in-out;
+            transform: translateY(5px);
+        }
+
+        .dropdown-menu.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+        }
+        
+    </style>
+</head>
+<body class="bg-transparent overflow-hidden">
+
+    <!-- The main navigation bar container -->
+    <div class="navbar-container w-full fixed bottom-0 left-0 z-50">
+        <nav class="bg-gradient-custom shadow-xl w-full mx-auto flex flex-col sm:flex-row justify-between items-center px-4 py-3">
+            <!-- Left-aligned logo/brand area -->
+            <div class="flex-shrink-0 mb-4 sm:mb-0 text-maroon-dark">
+                <div class="text-xl font-bold">SIGNATURE</div>
+                <div class="text-xs tracking-widest mt-1">SM RESIDENCES</div>
+            </div>
+
+            <!-- Navigation links -->
+            <div class="flex flex-grow justify-end items-center space-x-2 md:space-x-8 text-sm md:text-base">
+                <button class="navbar-item p-2 md:p-3 text-white/90 font-medium whitespace-nowrap text-maroon-dark">
+                    VICINITY & LINKAGES
+                </button>
+
+                <!-- Estate Developments Dropdown -->
+                <div id="estate-developments-container" class="navbar-item p-2 md:p-3 text-maroon-dark font-medium whitespace-nowrap relative">
+                    <button id="estate-developments-btn" class="active p-2 md:p-3 rounded-md bg-maroon-light">
+                        ESTATE DEVELOPMENTS
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <ul id="dropdown-list" class="absolute left-1/2 -translate-x-1/2 mb-3 p-2 bg-maroon-light rounded-lg shadow-lg space-y-1 hidden bottom-full text-maroon-dark">
+                        <li class="p-2 w-full text-center text-sm rounded-md hover:bg-maroon-light/50">North Promenade</li>
+                        <li class="p-2 w-full text-center text-sm rounded-md hover:bg-maroon-light/50">South Promenade*</li>
+                        <li class="p-2 w-full text-center text-sm rounded-md hover:bg-maroon-light/50">Susana Avenue*</li>
+                        <li class="p-2 w-full text-center text-sm rounded-md hover:bg-maroon-light/50">Greenway, Parks</li>
+                        <li class="p-2 w-full text-center text-sm rounded-md hover:bg-maroon-light/50">Susana Heights Village*</li>
+                    </ul>
+                </div>
+                
+                <button class="navbar-item p-2 md:p-3 text-maroon-dark font-medium whitespace-nowrap">
+                    BOWER HILLS
+                </button>
+                <button class="navbar-item p-2 md:p-3 text-maroon-dark font-medium whitespace-nowrap">
+                    LEARN MORE
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbarItems = document.querySelectorAll('button.navbar-item');
+            const estateBtnContainer = document.getElementById('estate-developments-container');
+            const estateBtn = document.getElementById('estate-developments-btn');
+            const dropdownList = document.getElementById('dropdown-list');
+
+            // Handle main navigation clicks
+            navbarItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    // Remove 'active' class from all main buttons
+                    navbarItems.forEach(i => i.classList.remove('active', 'bg-maroon-light', 'text-maroon-dark'));
+                    // Add 'active' class to the clicked item
+                    item.classList.add('active', 'bg-maroon-light', 'text-maroon-dark');
+                    // Hide the dropdown if it's open
+                    dropdownList.classList.add('hidden');
+                });
+            });
+
+            // Handle the dropdown button click
+            estateBtn.addEventListener('click', (event) => {
+                event.stopPropagation(); // Prevent the body click listener from firing immediately
+                // Toggle the hidden class on the dropdown menu
+                dropdownList.classList.toggle('hidden');
+                // Ensure the main button is active when dropdown is visible
+                estateBtn.classList.add('active', 'bg-maroon-light', 'text-maroon-dark');
+            });
+            
+            // Handle clicks on the dropdown list items
+            dropdownList.querySelectorAll('li').forEach(item => {
+                item.addEventListener('click', () => {
+                    console.log(`Clicked dropdown item: ${item.textContent.trim()}`);
+                    // Hide the dropdown after an item is clicked
+                    dropdownList.classList.add('hidden');
+                });
+            });
+
+            // Hide the dropdown if the user clicks anywhere else on the page
+            document.body.addEventListener('click', (event) => {
+                if (!estateBtnContainer.contains(event.target)) {
+                    dropdownList.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
